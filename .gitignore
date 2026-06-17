@@ -1,0 +1,32 @@
+# Modèles (trop lourds pour GitHub, >100MB)
+models/
+*.pt
+*.joblib
+*.pkl
+*.pickle
+
+# Environnement virtuel
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Base de données
+*.db
+*.sqlite
+
+# Logs
+logs/
+*.log
+
+# Variables d'environnement
+.env
+secrets.py
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Credentials OAuth
+credentials.json
+token.pickle

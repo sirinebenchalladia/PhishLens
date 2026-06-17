@@ -1,0 +1,25 @@
+-- Schéma PostgreSQL — PhishLens VM2
+CREATE TABLE IF NOT EXISTS analyzed_emails (
+    id              SERIAL PRIMARY KEY,
+    received_at     TIMESTAMP DEFAULT NOW(),
+    message_id      CHARACTER VARYING(255),
+    sender          CHARACTER VARYING(255),
+    recipient       CHARACTER VARYING(255),
+    subject         TEXT,
+    body_preview    TEXT,
+    p_roberta       NUMERIC(5,4),
+    p_bert_lstm     NUMERIC(5,4),
+    p_cnn_bigru     NUMERIC(5,4),
+    score_final     NUMERIC(5,4),
+    label_final     SMALLINT,
+    decision        CHARACTER VARYING(10),
+    raw_headers     JSONB,
+    reviewed        BOOLEAN DEFAULT FALSE,
+    reviewed_by     CHARACTER VARYING(100),
+    reviewed_at     TIMESTAMP,
+    false_positive  BOOLEAN DEFAULT FALSE,
+    true_label      SMALLINT,
+    email_id        INTEGER,
+    architecture    CHARACTER VARYING(20) DEFAULT 'ensemble_v2',
+    review_comment  TEXT
+);
